@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy Policy – Color Block Sort</title>
+  <meta name="description" content="How Color Block Sort collects, uses and protects your information.">
+  <!--
+  BEFORE YOU PUBLISH — replace every highlighted placeholder (search for class="fill"):
+    [Developer Name], , [Country], effective date.
+  Remove any third-party service you do NOT use, and update the Children section
+  to match your Play Console target age.
+-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #B9BEF2;
+      --sky-bottom: #E6E5FB;
+      --panel: #FFFFFF;
+      --panel-edge: #D6D9F7;
+      --ink: #22284A;
+      --muted: #5D6385;
+      --navy: #1F2B4A;
+      --navy-edge: #33467A;
+      --gem-blue: #3E8EF2;
+      --gem-blue-dark: #1F63C9;
+      --gem-gold: #F5BE45;
+      --gem-gold-dark: #D9961C;
+      --chip: #FFFFFF;
+      --link: #1F63C9;
+      --fill-bg: #FFF0C2;
+      --fill-ink: #6B4A00;
+      --sparkle: rgba(255, 255, 255, .9);
+      --display: "Baloo 2", "Arial Rounded MT Bold", "Segoe UI", system-ui, sans-serif;
+      --body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --sky-top: #1C1F45;
+        --sky-bottom: #2C2F63;
+        --panel: #252A55;
+        --panel-edge: #3A4080;
+        --ink: #EEF0FF;
+        --muted: #B4B8DD;
+        --navy: #121833;
+        --navy-edge: #4A5BA0;
+        --chip: #313768;
+        --link: #8DBBFF;
+        --fill-bg: #4A3A0A;
+        --fill-ink: #FFE29A;
+        --sparkle: rgba(255, 255, 255, .55);
+        color-scheme: dark;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, .35) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 8%, rgba(255, 255, 255, .4) 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 60%, rgba(255, 255, 255, .3) 0 2px, transparent 3px),
+        linear-gradient(180deg, var(--sky-top), var(--sky-bottom) 70%);
+      background-attachment: fixed;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    a {
+      color: var(--link);
+      font-weight: 700;
+      text-underline-offset: 3px;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--gem-gold);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    /* ---------- Top bar, like the game HUD ---------- */
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: var(--chip);
+      border: 2px solid var(--panel-edge);
+      border-radius: 999px;
+      padding: .3rem .95rem;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--panel-edge);
+      text-decoration: none;
+    }
+
+    .progress {
+      margin: 1rem 0 0;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .55);
+      border: 2px solid rgba(255, 255, 255, .8);
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--gem-blue), var(--gem-gold));
+      border-radius: 999px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      text-align: center;
+      padding: 2.25rem 0 2rem;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.3rem, 8vw, 3.8rem);
+      line-height: 1.05;
+      margin: 0;
+      color: #FFFFFF;
+      -webkit-text-stroke: 7px var(--navy);
+      paint-order: stroke fill;
+      letter-spacing: .01em;
+    }
+
+    .hero .game {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #FFFFFF;
+      -webkit-text-stroke: 4px var(--navy);
+      paint-order: stroke fill;
+      margin: 0 0 .25rem;
+    }
+
+    .hero p.lead {
+      max-width: 44ch;
+      margin: 1rem auto 0;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .board {
+      display: inline-grid;
+      grid-template-columns: repeat(8, 34px);
+      gap: 3px;
+      padding: 4px;
+      margin-top: 1.75rem;
+      border-radius: 6px;
+    }
+
+    .gem {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      position: relative;
+      box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18), 0 2px 0 rgba(0, 0, 0, .12);
+      animation: pop .45s cubic-bezier(.3, 1.5, .6, 1) backwards;
+    }
+
+    .gem::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      top: 4px;
+      height: 9px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, .45);
+    }
+
+    .gem.b {
+      background: linear-gradient(180deg, #67A9FA, var(--gem-blue) 55%, var(--gem-blue-dark));
+    }
+
+    .gem.g {
+      background: linear-gradient(180deg, #FFD777, var(--gem-gold) 55%, var(--gem-gold-dark));
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(.4);
+        opacity: 0;
+      }
+    }
+
+    /* ---------- Chip navigation ---------- */
+    .chips {
+      display: flex;
+      gap: .5rem;
+      overflow-x: auto;
+      padding: .25rem .1rem .6rem;
+      margin-bottom: 1rem;
+      scrollbar-width: thin;
+    }
+
+    .chips a {
+      flex: none;
+      font-size: .9rem;
+    }
+
+    .chips a:hover {
+      border-color: var(--gem-blue);
+    }
+
+    /* ---------- Content panel, like the Color Bar tray ---------- */
+    main {
+      background: var(--panel);
+      border: 3px solid var(--panel-edge);
+      border-radius: 28px;
+      padding: 2rem clamp(1.1rem, 4vw, 2.5rem);
+      box-shadow: 0 6px 0 var(--panel-edge);
+    }
+
+    .meta {
+      display: grid;
+      gap: .25rem;
+      background: rgba(62, 142, 242, .08);
+      border: 2px dashed var(--panel-edge);
+      border-radius: 18px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2.25rem;
+      font-size: .97rem;
+    }
+
+    .meta p {
+      margin: 0;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 1rem;
+      max-width: 66ch;
+    }
+
+    section h2 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      margin: 0 0 .6rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    section h2::before {
+      content: "";
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18);
+      background: linear-gradient(180deg, #67A9FA, var(--gem-blue) 55%, var(--gem-blue-dark));
+    }
+
+    section:nth-of-type(even) h2::before {
+      background: linear-gradient(180deg, #FFD777, var(--gem-gold) 55%, var(--gem-gold-dark));
+    }
+
+    h3 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 1.4rem 0 .3rem;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin: .35rem 0;
+    }
+
+    li::marker {
+      color: var(--gem-blue);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border-radius: 16px;
+      border: 2px solid var(--panel-edge);
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 520px;
+      font-size: .95rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: .7rem .9rem;
+      border-bottom: 1px solid var(--panel-edge);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      font-family: var(--display);
+      font-weight: 700;
+      background: rgba(62, 142, 242, .08);
+    }
+
+    mark.fill {
+      background: var(--fill-bg);
+      color: var(--fill-ink);
+      padding: 0 .25em;
+      border-radius: 5px;
+    }
+
+    /* ---------- Bottom buttons, like Hint / Levels ---------- */
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: .9rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 3px solid var(--navy-edge);
+      border-radius: 18px;
+      padding: .7rem 1.4rem;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      box-shadow: 0 4px 0 #0C1226;
+      transition: transform .08s;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0C1226;
+    }
+
+    .btn .ico {
+      font-size: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="hud">
+      <span class="pill">🔒 Privacy</span>
+      <span class="pill">🪙 Ad-supported</span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+    <header class="hero" id="top">
+      <p class="game">Color Block Sort</p>
+      <h1>Privacy Policy</h1>
+      <p class="lead">What the game collects, why, who it’s shared with, and the choices you have.</p>
+      <div class="board" aria-hidden="true">
+        <span class="gem g"></span><span class="gem b"></span><span class="gem b"></span><span class="gem g"></span>
+        <span class="gem g"></span><span class="gem b"></span><span class="gem g"></span><span class="gem b"></span>
+        <span class="gem g"></span><span class="gem b"></span><span class="gem b"></span><span class="gem g"></span>
+        <span class="gem g"></span><span class="gem b"></span><span class="gem g"></span><span class="gem b"></span>
+      </div>
+    </header>
+
+    <nav class="chips" aria-label="Jump to section">
+      <a class="pill" href="#overview">Overview</a>
+      <a class="pill" href="#collect">What we collect</a>
+      <a class="pill" href="#use">How we use it</a>
+      <a class="pill" href="#third-parties">Third parties</a>
+      <a class="pill" href="#ads">Ads</a>
+      <a class="pill" href="#children">Children</a>
+      <a class="pill" href="#retention">Deletion</a>
+      <a class="pill" href="#rights">Your rights</a>
+      <a class="pill" href="#contact">Contact</a>
+    </nav>
+
+    <main>
+      <div class="meta">
+        <p><strong>Effective date:</strong> <mark class="fill">27 November 2026</mark></p>
+        <p><strong>Developer:</strong> <mark class="fill">Ocean09 App</mark>, <mark class="fill">USA</mark></p>
+        <p><strong>Contact:</strong> <a href="mailto:ocean09.app@gmail.com"><mark
+              class="fill">[your@email.com]</mark></a></p>
+      </div>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>This policy applies to the mobile game <strong>Color Block Sort</strong> (“the game”), published by <mark
+            class="fill">[Developer Name]</mark> (“we”, “us”). You don’t need an account to play, and we never ask for
+          your name, email address, phone number, contacts, photos or precise location.</p>
+        <p>The game is free and shows ads. It also uses a few services to measure performance and fix crashes, which may
+          collect some information automatically, as described below.</p>
+      </section>
+
+      <section id="collect">
+        <h2>Information we collect</h2>
+        <h3>Stored only on your device</h3>
+        <p>Your level progress, coins, hints, settings (sound, music, vibration) and purchase status are saved locally
+          on your device. We don’t receive this data unless you contact us and share it.</p>
+        <h3>Collected automatically by third-party services</h3>
+        <ul>
+          <li><strong>Device information:</strong> device model, operating system version, language, screen size and app
+            version.</li>
+          <li><strong>Identifiers:</strong> your device’s advertising ID, an app instance ID, and IP address, which may
+            be used to estimate your approximate (country or city level) location.</li>
+          <li><strong>Gameplay data:</strong> levels started and completed, hints used, session length, and ads viewed
+            or tapped.</li>
+          <li><strong>Diagnostics:</strong> crash logs and performance data when something goes wrong.</li>
+        </ul>
+        <h3>Information you choose to give us</h3>
+        <p>If you email us, we receive your email address and whatever you include in your message. We use it only to
+          reply to you.</p>
+      </section>
+
+      <section id="use">
+        <h2>How we use it</h2>
+        <ul>
+          <li>To run the game and save your progress.</li>
+          <li>To show ads that keep the game free, including optional rewarded ads that give you coins or hints.</li>
+          <li>To find and fix crashes and bugs.</li>
+          <li>To see which levels are too hard or too easy, so we can balance the game.</li>
+          <li>To process in-app purchases.</li>
+          <li>To prevent fraud and meet legal obligations.</li>
+        </ul>
+        <p>We do not sell your personal information.</p>
+      </section>
+
+      <section id="third-parties">
+        <h2>Third-party services</h2>
+        <p>The game uses the following services. Each handles data under its own privacy policy.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col">Purpose</th>
+                <th scope="col">Privacy policy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Google AdMob</td>
+                <td>Showing ads</td>
+                <td><a href="https://policies.google.com/privacy">Google Privacy Policy</a></td>
+              </tr>
+              <tr>
+                <td>Google Analytics for Firebase</td>
+                <td>Usage statistics</td>
+                <td><a href="https://firebase.google.com/support/privacy">Firebase privacy</a></td>
+              </tr>
+              <tr>
+                <td>Firebase Crashlytics</td>
+                <td>Crash reporting</td>
+                <td><a href="https://firebase.google.com/support/privacy">Firebase privacy</a></td>
+              </tr>
+              <tr>
+                <td>Google Play Billing</td>
+                <td>In-app purchases</td>
+                <td><a href="https://policies.google.com/privacy">Google Privacy Policy</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Payments are handled entirely by Google Play. We never see or store your card or payment details.</p>
+      </section>
+
+      <section id="ads">
+        <h2>Ads and your choices</h2>
+        <p>Ads may be personalized using your advertising ID and activity in other apps, unless you opt out. If you’re
+          in the European Economic Area, the United Kingdom or Switzerland, the game asks for your consent before
+          showing personalized ads, and you can change your choice in the game’s settings.</p>
+        <p>On Android, you can reset or delete your advertising ID in <strong>Settings → Privacy → Ads</strong> (the
+          path varies by device). You’ll still see ads, but they won’t be personalized.</p>
+        <p>Rewarded ads are always optional. You choose whether to watch one in exchange for coins or a hint.</p>
+      </section>
+
+      <section id="children">
+        <h2>Children’s privacy</h2>
+        <p>The game is intended for a general audience and is not directed at children under 13. We don’t knowingly
+          collect personal information from children under 13 (or the minimum age in your country). If you believe a
+          child has provided us with personal information, contact us and we’ll delete it.</p>
+        <p>Where we know or have reason to believe a user is a child, only non-personalized ads are shown, in line with
+          Google Play’s Families policies and the U.S. Children’s Online Privacy Protection Act (COPPA).</p>
+      </section>
+
+      <section id="retention">
+        <h2>Data retention and deletion</h2>
+        <p>Progress saved on your device stays until you clear the game’s data or uninstall it. Analytics data is kept
+          by Firebase for up to 14 months, and crash reports for up to 90 days, after which they’re deleted
+          automatically.</p>
+        <p><strong>To request deletion</strong> of any data linked to your device, email <a
+            href="mailto:ocean09.app@gmail.com"><mark class="fill">[your@email.com]</mark></a> with the subject “Delete
+          my data”. We’ll respond within 30 days. Uninstalling the game stops all future collection.</p>
+      </section>
+
+      <section id="security">
+        <h2>Security</h2>
+        <p>Data sent from the game to the services above is encrypted in transit using HTTPS. No method of transmission
+          or storage is completely secure, but we use reasonable measures to protect the information we handle.</p>
+      </section>
+
+      <section id="rights">
+        <h2>Your rights</h2>
+        <p>Depending on where you live, you may have the right to access, correct or delete your personal information,
+          to object to or restrict how it’s used, and to withdraw consent at any time. This includes rights under the EU
+          and UK General Data Protection Regulation (GDPR), the California Consumer Privacy Act (CCPA/CPRA), and India’s
+          Digital Personal Data Protection Act, 2023.</p>
+        <p>To use any of these rights, email <a href="mailto:ocean09.app@gmail.com"><mark
+              class="fill">ocean09.app@gmail.com</mark></a>. We won’t treat you differently for using them. You can also
+          complain to your local data protection authority.</p>
+      </section>
+
+      <section id="transfers">
+        <h2>International transfers</h2>
+        <p>The services we use may process data on servers outside your country, including in the United States. These
+          providers use safeguards such as Standard Contractual Clauses when data is transferred.</p>
+      </section>
+
+      <section id="changes">
+        <h2>Changes to this policy</h2>
+        <p>We may update this policy when the game or the services it uses change. The new version will be posted here
+          with an updated effective date. For significant changes, we’ll also let you know in the game.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact us</h2>
+        <p>Questions about this policy or your data? Write to <mark class="fill">S R PATEL</mark> at <a
+            href="mailto:ocean09.app@gmail.com"><mark class="fill">[your@email.com]</mark></a>.</p>
+      </section>
+    </main>
+
+    <div class="actions">
+      <a class="btn" href="mailto:ocean09.app@gmail.com"><span class="ico" aria-hidden="true">💡</span>Ask a
+        question</a>
+      <a class="btn" href="#top"><span class="ico" aria-hidden="true">⬆️</span>Back to top</a>
+    </div>
+
+    <footer>© 2026 <mark class="fill">Ocean09App</mark> · Color Block Sort</footer>
+  </div>
+
+  <script>
+    // Reading progress fills the bar, like level progress in the game
+    (function () {
+      var bar = document.getElementById('bar');
+      function update() {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (max > 0 ? Math.min(100, (h.scrollTop / max) * 100) : 0) + '%';
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+  </script>
+</body>
+
+</html>
